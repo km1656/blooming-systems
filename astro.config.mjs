@@ -9,6 +9,9 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.bloomingsys.com',
+  markdown: {
+    syntaxHighlight: 'prism',
+  },
 
   security: {
     checkOrigin: true,
@@ -41,6 +44,10 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()]
+    build: {
+      // Do not publish source maps that expose the original source tree.
+      sourcemap: false,
+    },
+    plugins: [tailwindcss()],
   }
 });
