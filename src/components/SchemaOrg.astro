@@ -77,14 +77,6 @@ const webSiteSchema = {
   url: siteUrl,
   name: orgName,
   publisher: { "@id": `${siteUrl}/#organization` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${siteUrl}/?s={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const webPageSchema = {
